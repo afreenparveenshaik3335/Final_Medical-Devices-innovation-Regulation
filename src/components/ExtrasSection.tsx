@@ -2,15 +2,12 @@ import { useState, useEffect, useCallback } from "react";
 import { MessageCircle, X, Clock, AlertTriangle, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-/* ── Countdown hook (counts to event start, same as hero) ── */
+/* ── Countdown hook (10-minute urgency timer) ── */
 function useCountdown() {
   const calc = useCallback(() => {
     const now = new Date();
-    const eventDate = new Date("2026-06-18T12:00:00+05:30");
-    const diff = eventDate.getTime() - now.getTime();
-    if (diff <= 0) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0, total: 0 };
-    }
+    const TEN_MIN = 10 * 60 * 1000;
+    const diff = TEN_MIN - (now.getTime() % TEN_MIN);
     return {
       days: Math.floor(diff / (1000 * 60 * 60 * 24)),
       hours: Math.floor((diff / (1000 * 60 * 60)) % 24),

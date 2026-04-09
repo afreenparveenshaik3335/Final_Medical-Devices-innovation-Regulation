@@ -5,16 +5,15 @@ import logo from "@/assets/logo.png";
 
 /* Medical devices and innovation - High-quality image */
 const HERO_BG = "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=3840&q=80";
-/* ── Countdown Timer (counts to event start) ── */
+/* ── Countdown Timer (10-minute urgency) ── */
 const CountdownTimer = () => {
   const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const eventDate = new Date("2026-06-17T08:00:00+05:30");
-
     const tick = () => {
       const now = new Date();
-      const diff = eventDate.getTime() - now.getTime();
+      const TEN_MIN = 10 * 60 * 1000;
+      const diff = TEN_MIN - (now.getTime() % TEN_MIN);
       if (diff <= 0) {
         setTime({ days: 0, hours: 0, minutes: 0, seconds: 0 });
         return;
