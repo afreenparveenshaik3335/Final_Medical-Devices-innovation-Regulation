@@ -4,14 +4,14 @@ import { FileText, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const paperTopics = [
-  "Telemedicine & Remote Patient Care",
-  "Artificial Intelligence in Healthcare & Diagnostics",
-  "Digital Health Technologies & eHealth Systems",
-  "Machine Learning for Clinical Decision Support",
-  "Wearable Devices & Remote Monitoring",
-  "Healthcare Data Analytics & Big Data",
-  "Blockchain & Data Security in Healthcare",
-  "Smart Hospitals & Digital Transformation",
+  "Medical Device Design & Development",
+  "Regulatory Frameworks for Medical Devices",
+  "Innovation in Biomedical Engineering",
+  "Clinical Trials & Device Approval Processes",
+  "Quality Assurance & Risk Management in Devices",
+  "Emerging Technologies in Medical Devices",
+  "Patient Safety & Device Regulations",
+  "Global Standards & Compliance for Devices",
 ];
 
 const CallForPapersSection = () => {

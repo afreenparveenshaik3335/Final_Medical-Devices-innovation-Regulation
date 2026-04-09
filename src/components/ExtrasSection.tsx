@@ -6,13 +6,14 @@ import { motion, AnimatePresence } from "framer-motion";
 function useCountdown() {
   const calc = useCallback(() => {
     const now = new Date();
-    const eventDate = new Date("2026-05-20T08:00:00+05:30");
+    const eventDate = new Date("2026-06-18T12:00:00+05:30");
     const diff = eventDate.getTime() - now.getTime();
     if (diff <= 0) {
-      return { hours: 0, minutes: 0, seconds: 0, total: 0 };
+      return { days: 0, hours: 0, minutes: 0, seconds: 0, total: 0 };
     }
     return {
-      hours: Math.floor(diff / 3600000),
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
       minutes: Math.floor((diff % 3600000) / 60000),
       seconds: Math.floor((diff % 60000) / 1000),
       total: diff,
@@ -28,9 +29,10 @@ function useCountdown() {
 
 /* ── Seats Closing Countdown Alert (section) ── */
 export const UrgencyBar = () => {
-  const { hours, minutes, seconds } = useCountdown();
+  const { days, hours, minutes, seconds } = useCountdown();
 
   const boxes: { value: number; label: string }[] = [
+    { value: days, label: "Days" },
     { value: hours, label: "Hours" },
     { value: minutes, label: "Mins" },
     { value: seconds, label: "Secs" },
@@ -51,7 +53,7 @@ export const UrgencyBar = () => {
         <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
           Today's Offer Ends In
         </h3>
-        <p className="text-white/70 text-sm mb-6">20 & 21 May 2026 · Online</p>
+        <p className="text-white/70 text-sm mb-6">17 & 18 June 2026 · Online</p>
 
         {/* Countdown boxes */}
         <div className="flex items-center justify-center gap-3 md:gap-4 mb-8">
@@ -80,7 +82,7 @@ export const UrgencyBar = () => {
 
 /* ── Sticky Top Countdown Banner (appears on scroll) ── */
 export const StickyCountdownBanner = () => {
-  const { hours, minutes, seconds, total } = useCountdown();
+  const { days, hours, minutes, seconds, total } = useCountdown();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -106,6 +108,8 @@ export const StickyCountdownBanner = () => {
               <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 text-white/80 flex-shrink-0 hidden sm:block" />
               <span className="font-medium hidden sm:inline">Offer ends in:</span>
               <div className="flex items-center gap-1 md:gap-1.5 font-mono font-bold">
+                <span className="bg-white/20 px-1 md:px-1.5 py-0.5 rounded text-[10px] md:text-xs">{String(days).padStart(2, "0")}d</span>
+                <span className="text-white/50">:</span>
                 <span className="bg-white/20 px-1 md:px-1.5 py-0.5 rounded text-[10px] md:text-xs">{String(hours).padStart(2, "0")}h</span>
                 <span className="text-white/50">:</span>
                 <span className="bg-white/20 px-1 md:px-1.5 py-0.5 rounded text-[10px] md:text-xs">{String(minutes).padStart(2, "0")}m</span>
@@ -125,7 +129,7 @@ export const StickyCountdownBanner = () => {
 
 /* ── WhatsApp Floating Button ── */
 export const WhatsAppButton = () => (
-  <a href="https://wa.me/918977760443?text=Hello!%20I'm%20interested%20in%20IC-TDHAIH%202026.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer"
+  <a href="https://wa.me/918977760443?text=Hello!%20I'm%20interested%20in%20IC-MDIR%202026.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer"
     className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-[#25D366] text-white font-semibold text-sm shadow-xl hover:scale-105 transition-transform animate-bounce-gentle"
     style={{ boxShadow: "0 6px 28px rgba(37,211,102,0.5)" }}
     aria-label="Chat on WhatsApp">
@@ -173,7 +177,7 @@ export const ExitIntentPopup = () => {
             <button onClick={close} className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors">
               <X className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-bold mb-2 text-gray-900">Wait — Don't Miss IC-TDHAIH 2026!</h3>
+            <h3 className="text-xl font-bold mb-2 text-gray-900">Wait — Don't Miss IC-MDIR 2026!</h3>
             <p className="text-sm text-gray-500 mb-6">Register your interest in 30 seconds and we'll send you full details.</p>
             <form onSubmit={(e) => { e.preventDefault(); close(); document.getElementById("registration")?.scrollIntoView({ behavior: "smooth" }); }}
               className="space-y-3">

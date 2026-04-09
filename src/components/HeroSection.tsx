@@ -3,25 +3,26 @@ import { useState, useEffect } from "react";
 import { ChevronDown, Flame, Award, BookOpen, Users } from "lucide-react";
 import logo from "@/assets/logo.png";
 
-/* Healthcare/Medical professionals - Clear high-quality image */
-const HERO_BG = "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=3840&q=100%22;"
+/* Medical devices and innovation - High-quality image */
+const HERO_BG = "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=3840&q=80";
 /* ── Countdown Timer (counts to event start) ── */
 const CountdownTimer = () => {
-  const [time, setTime] = useState({ hours: 0, minutes: 0, seconds: 0 });
+  const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const eventDate = new Date("2026-05-20T08:00:00+05:30");
+    const eventDate = new Date("2026-06-17T08:00:00+05:30");
 
     const tick = () => {
       const now = new Date();
       const diff = eventDate.getTime() - now.getTime();
       if (diff <= 0) {
-        setTime({ hours: 0, minutes: 0, seconds: 0 });
+        setTime({ days: 0, hours: 0, minutes: 0, seconds: 0 });
         return;
       }
       setTime({
-        hours: Math.floor(diff / 3600000),
-        minutes: Math.floor((diff / 60000) % 60),
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
         seconds: Math.floor((diff / 1000) % 60),
       });
     };
@@ -32,7 +33,7 @@ const CountdownTimer = () => {
 
   return (
     <div className="flex justify-center gap-2.5 md:gap-4">
-      {(["hours", "minutes", "seconds"] as const).map((unit) => (
+      {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
         <div key={unit} className="bg-white/10 backdrop-blur-md rounded-xl p-2.5 sm:p-3 md:p-4 min-w-[56px] sm:min-w-[64px] md:min-w-[80px] text-center border border-white/20">
           <div className="text-xl sm:text-2xl md:text-3xl font-bold text-white tabular-nums">
             {String(time[unit]).padStart(2, "0")}
@@ -100,7 +101,7 @@ const HeroSection = () => {
           className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] mb-4 text-white"
         >
           <span className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-white/80">International Conference on</span><br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-cyan-300">Telemedicine, Digital Health & AI in Healthcare</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-cyan-300">Medical Devices, Innovation & Regulation</span>
         </motion.h1>
 
         {/* Subtitle with value prop */}
@@ -120,7 +121,7 @@ const HeroSection = () => {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="flex flex-wrap items-center justify-center gap-2 md:gap-4 mb-6 text-sm text-white/80 font-mono"
         >
-          <span className="font-bold text-white">📅 20 & 21 May 2026</span>
+          <span className="font-bold text-white">📅 17 & 18 June 2026</span>
           <span className="text-white/30">·</span>
           <span className="font-bold text-white">🕗 08:00 AM – 12:00 PM IST</span>
           <span className="text-white/30">·</span>

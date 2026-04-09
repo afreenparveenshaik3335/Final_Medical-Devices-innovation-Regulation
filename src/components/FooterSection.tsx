@@ -19,9 +19,9 @@ const FooterSection = () => {
               </div>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed mb-2">
-International Conference on Telemedicine, Digital Health & AI in Healthcare
+International Conference on Medical Devices, Innovation & Regulation
             </p>
-            <p className="text-sm text-gray-500">📅 20 & 21 May 2026 · Online</p>
+            <p className="text-sm text-gray-500">📅 17 & 18 June 2026 · Online</p>
             <p className="text-sm text-gray-500">🕗 08:00 AM – 12:00 PM IST</p>
             <p className="text-xs text-gray-400 mt-6">© 2026 OneGrasp Scientific Conferences. All Rights Reserved.</p>
           </div>
@@ -56,7 +56,7 @@ International Conference on Telemedicine, Digital Health & AI in Healthcare
           <div>
             <h4 className="font-semibold text-gray-900 text-sm mb-2">Terms & Conditions</h4>
             <p className="text-xs text-gray-500 leading-relaxed">
-              By registering for International Conference on Telemedicine, Digital Health & AI in Healthcare, participants agree to abide by the conference guidelines and policies. 
+              By registering for International Conference on Medical Devices, Innovation & Regulation, participants agree to abide by the conference guidelines and policies. 
               All submitted papers must be original work and free from plagiarism. Registration fees are non-refundable 
               once payment is confirmed. The organizers reserve the right to modify the conference schedule or content 
               as deemed necessary.
